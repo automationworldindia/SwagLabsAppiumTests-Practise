@@ -1,0 +1,7 @@
+<suite name="DevelopmentSuite">
+    <test name="Tests under development">
+        <classes>
+            <class name="com.swaglabs.tests.runner.TestRunner"/>
+        </classes>
+    </test>
+</suite>

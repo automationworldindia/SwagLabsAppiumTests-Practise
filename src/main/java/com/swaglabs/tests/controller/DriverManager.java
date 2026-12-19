@@ -1,6 +1,7 @@
 package com.swaglabs.tests.controller;
 
 import com.swaglabs.tests.utils.Constants;
+import com.swaglabs.tests.utils.JsonUtils;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
@@ -11,13 +12,20 @@ import java.net.MalformedURLException;
 import java.net.URL;
 
 public class DriverManager {
-    private static ThreadLocal<AppiumDriver> DRIVER = new ThreadLocal<>();
+    private static final ThreadLocal<AppiumDriver> DRIVER = new ThreadLocal<>();
 
     private DriverManager() {};
 
+    public static AppiumDriver getDriver(String profile, int port) throws MalformedURLException {
+        if (DRIVER.get() == null) {
+            DRIVER.set(createDriver(profile, port));
+        }
+        return DRIVER.get();
+    }
+
     public static AppiumDriver getDriver() throws MalformedURLException {
         if (DRIVER.get() == null) {
-            DRIVER.set(createDriver("android"));
+            throw new IllegalStateException("Driver is not set yet");
         }
         return DRIVER.get();
     }
@@ -31,34 +39,44 @@ public class DriverManager {
         DRIVER.remove();
     }
 
-    private static AppiumDriver createDriver(String platformType) throws MalformedURLException {
+    private static AppiumDriver createDriver(String profile, int port) throws MalformedURLException {
+        String platformType = JsonUtils.getDeviceProfileValue(profile, "platform.name").toString().toUpperCase();
         if (platformType.equalsIgnoreCase("android")) {
-            return createAndroidDriver();
+            return createAndroidDriver(profile, port);
         } else if (platformType.equalsIgnoreCase("ios")) {
-            return createIOSDriver();
+            return createIOSDriver(profile, port);
         } else {
             throw new RuntimeException("Platform type not supported");
         }
     }
 
-    private static AppiumDriver createAndroidDriver() throws MalformedURLException {
+    private static AppiumDriver createAndroidDriver(String profile, int port) throws MalformedURLException {
+        String avdName = JsonUtils.getDeviceProfileValue(profile, "device.name").toString();
+        String platfromVersion = JsonUtils.getDeviceProfileValue(profile, "platform.version").toString();
+
         UiAutomator2Options options = new UiAutomator2Options();
-        options.setAvd("Pixel_8");
+        options.setAvd(avdName);
+        options.setPlatformVersion(platfromVersion);
         options.setApp(System.getProperty("user.dir") + "/src/test/resources/apps/" + Constants.ANDROID_APP);
         options.setAppPackage(Constants.ANDROID_PKG_NAME);
         options.setAppActivity(Constants.ANDROID_ACTIVIY);
 
         return new AndroidDriver(
-                new URL("http://" + Constants.APPIUM_SERVER_ADDRESS +  ":4725"), options);
+                new URL("http://" + Constants.APPIUM_SERVER_ADDRESS +  ":" + port), options);
     }
 
-    private static AppiumDriver createIOSDriver() throws MalformedURLException {
+    private static AppiumDriver createIOSDriver(String profile, int port) throws MalformedURLException {
+        String deviceName = JsonUtils.getDeviceProfileValue(
+                profile, "device.name").toString();
+        String platfromVersion = JsonUtils.getDeviceProfileValue(
+                profile, "platform.version").toString();
+
         XCUITestOptions options = new XCUITestOptions();
-        options.setDeviceName("iPhone 17");
-        options.setPlatformVersion("27.2");
+        options.setDeviceName(deviceName);
+        options.setPlatformVersion(platfromVersion);
         options.setApp(System.getProperty("user.dir") + "/src/test/resources/apps/" + Constants.IOS_APP);
 
         return new IOSDriver(
-                new URL("http://" + Constants.APPIUM_SERVER_ADDRESS +  ":4725"), options);
+                new URL("http://" + Constants.APPIUM_SERVER_ADDRESS +  ":" + port), options);
     }
 }

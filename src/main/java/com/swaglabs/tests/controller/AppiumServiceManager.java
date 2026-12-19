@@ -7,7 +7,7 @@ import io.appium.java_client.service.local.AppiumServiceBuilder;
 import java.io.File;
 
 public class AppiumServiceManager {
-    private static ThreadLocal<AppiumDriverLocalService> service = new ThreadLocal<>();
+    private static final ThreadLocal<AppiumDriverLocalService> service = new ThreadLocal<>();
 
     private AppiumServiceManager() {}
 

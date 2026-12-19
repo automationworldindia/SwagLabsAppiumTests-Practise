@@ -3,12 +3,22 @@ package com.swaglabs.tests.base;
 import com.swaglabs.tests.controller.DriverManager;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
+import org.testng.Reporter;
+import org.testng.xml.XmlTest;
 
 public class BaseTest {
     @Before
     public void testSetup() {
         try {
-            DriverManager.getDriver();
+            if (Reporter.getCurrentTestResult() == null) {
+                throw new IllegalStateException("No active TestNG test result for Cucumber scenario");
+            }
+
+            XmlTest xmlTest = Reporter.getCurrentTestResult().getTestContext().getCurrentXmlTest();
+            String profile = xmlTest.getParameter("profile");
+            int port = Integer.parseInt(xmlTest.getParameter("port"));
+
+            DriverManager.getDriver(profile, port);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

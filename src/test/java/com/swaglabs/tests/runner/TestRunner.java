@@ -6,6 +6,8 @@ import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.CucumberOptions;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Optional;
+import org.testng.annotations.Parameters;
 
 @CucumberOptions(
         features = "src/test/resources/features",
@@ -19,10 +21,17 @@ import org.testng.annotations.BeforeTest;
         tags = "@Login001"
 )
 public class TestRunner extends AbstractTestNGCucumberTests {
+        @Parameters({"profile", "port"})
         @BeforeTest(alwaysRun = true)
-        public void suiteSetup() {
+        public void suiteSetup(@Optional String profile, @Optional Integer port) {
+                if (port==null)
+                        throw new IllegalArgumentException("No port passed as parameter");
+                if (profile==null)
+                        throw new IllegalArgumentException("No device profile passed as parameter");
+
                 PropertyUtils.loadConfigProperties();
-                AppiumServiceManager.startAppiumService(4725);
+
+                AppiumServiceManager.startAppiumService(port);
         }
 
         @AfterTest(alwaysRun = true)

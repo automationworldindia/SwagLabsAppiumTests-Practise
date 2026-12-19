@@ -1,5 +1,6 @@
 package com.swaglabs.tests.controller;
 
+import com.swaglabs.tests.utils.Constants;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
 
@@ -25,9 +26,9 @@ public class AppiumServiceManager {
 
     private static AppiumDriverLocalService buildService(int port) {
         return new AppiumServiceBuilder()
-                .withAppiumJS(new File("/opt/homebrew/lib/node_modules/appium/build/lib/main.js"))
-                .usingDriverExecutable(new File("/opt/homebrew/bin/node"))
-                .withIPAddress("127.0.0.1")
+                .withAppiumJS(new File(Constants.APPIUM_JS_PATH))
+                .usingDriverExecutable(new File(Constants.APPIUM_NODE_PATH))
+                .withIPAddress(Constants.APPIUM_SERVER_ADDRESS)
                 .usingPort(port)
                 .build();
     }

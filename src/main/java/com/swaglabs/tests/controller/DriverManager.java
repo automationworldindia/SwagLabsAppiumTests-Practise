@@ -1,5 +1,6 @@
 package com.swaglabs.tests.controller;
 
+import com.swaglabs.tests.utils.Constants;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
@@ -23,9 +24,9 @@ public class DriverManager {
 
     public static void killDriver() {
         if (DRIVER.get() instanceof AndroidDriver)
-            ((AndroidDriver)DRIVER.get()).terminateApp("io.appium.android.apis");
+            ((AndroidDriver)DRIVER.get()).terminateApp(Constants.ANDROID_PKG_NAME);
         else
-            ((IOSDriver)DRIVER.get()).terminateApp("com.example.apple-samplecode.UICatalog");
+            ((IOSDriver)DRIVER.get()).terminateApp(Constants.IOS_BUNDLEID);
         DRIVER.get().quit();
         DRIVER.remove();
     }
@@ -43,21 +44,21 @@ public class DriverManager {
     private static AppiumDriver createAndroidDriver() throws MalformedURLException {
         UiAutomator2Options options = new UiAutomator2Options();
         options.setAvd("Pixel_8");
-        options.setApp(System.getProperty("user.dir") + "/src/test/resources/apps/" + "Android.SauceLabs.Mobile.Sample.app.2.7.1.apk");
-        options.setAppPackage("com.swaglabsmobileapp");
-        options.setAppActivity("com.swaglabsmobileapp.MainActivity");
+        options.setApp(System.getProperty("user.dir") + "/src/test/resources/apps/" + Constants.ANDROID_APP);
+        options.setAppPackage(Constants.ANDROID_PKG_NAME);
+        options.setAppActivity(Constants.ANDROID_ACTIVIY);
 
         return new AndroidDriver(
-                new URL("http://127.0.0.1:4725"), options);
+                new URL("http://" + Constants.APPIUM_SERVER_ADDRESS +  ":4725"), options);
     }
 
     private static AppiumDriver createIOSDriver() throws MalformedURLException {
         XCUITestOptions options = new XCUITestOptions();
         options.setDeviceName("iPhone 17");
         options.setPlatformVersion("27.2");
-        options.setApp(System.getProperty("user.dir") + "/src/test/resources/apps/" + "iOS.Simulator.SauceLabs.Mobile.Sample.app");
+        options.setApp(System.getProperty("user.dir") + "/src/test/resources/apps/" + Constants.IOS_APP);
 
         return new IOSDriver(
-                new URL("http://127.0.0.1:4725"), options);
+                new URL("http://" + Constants.APPIUM_SERVER_ADDRESS +  ":4725"), options);
     }
 }

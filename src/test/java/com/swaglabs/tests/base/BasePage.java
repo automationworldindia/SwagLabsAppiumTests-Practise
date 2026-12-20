@@ -31,7 +31,7 @@ public class BasePage {
 
     protected void enterText(By locator, String text) {
         WebElement element = getElement(locator);
-        element.clear();
+        //element.clear();
         element.click();
         addDelay(1);
         element.sendKeys(text);

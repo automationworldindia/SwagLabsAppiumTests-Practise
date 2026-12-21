@@ -2,11 +2,15 @@ package com.swaglabs.tests.base;
 
 import com.swaglabs.tests.controller.DriverManager;
 import com.swaglabs.tests.controller.ReportsManager;
+import com.swaglabs.tests.utils.Constants;
+import io.appium.java_client.AppiumDriver;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
 import org.testng.Reporter;
 import org.testng.xml.XmlTest;
+
+import java.time.Duration;
 
 public class BaseTest {
     @Before
@@ -20,7 +24,10 @@ public class BaseTest {
             String profile = xmlTest.getParameter("profile");
             int port = Integer.parseInt(xmlTest.getParameter("port"));
 
-            DriverManager.getDriver(profile, port);
+            AppiumDriver driver = DriverManager.getDriver(profile, port);
+            driver.manage().timeouts().implicitlyWait(
+                    Duration.ofSeconds(Constants.MAX_IMPLICIT_TIMEOUT)
+            );
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

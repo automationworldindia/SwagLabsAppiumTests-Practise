@@ -3,7 +3,7 @@ package com.swaglabs.tests.utils;
 import java.io.FileInputStream;
 import java.util.Properties;
 
-public class PropertyUtils {
+public interface PropertyUtils {
     public static final Properties Config = new Properties();
 
     public static void loadConfigProperties() {

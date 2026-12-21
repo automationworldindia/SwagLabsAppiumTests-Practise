@@ -1,5 +1,6 @@
 package com.swaglabs.tests.base;
 
+import com.swaglabs.tests.utils.Constants;
 import io.appium.java_client.AppiumDriver;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
@@ -17,8 +18,8 @@ public class BasePage {
     public BasePage(AppiumDriver driver) {
         this.DRIVER = driver;
         this.WAIT = new FluentWait<>(this.DRIVER)
-                .withTimeout(Duration.ofSeconds(5))
-                .pollingEvery(Duration.ofSeconds(1));
+                .withTimeout(Duration.ofSeconds(Constants.MAX_DYNAMIC_TIMEOUT))
+                .pollingEvery(Duration.ofSeconds(Constants.POLLING_TIME));
     }
 
     protected WebElement getElement(By locator) {
@@ -38,7 +39,7 @@ public class BasePage {
     }
 
     protected boolean isElementDisplayed(By locator) {
-        return isElementDisplayed(locator, 5);
+        return isElementDisplayed(locator, Constants.MAX_DYNAMIC_TIMEOUT);
     }
 
     protected boolean isElementDisplayed(By locator, int timeoutInSeconds) {
@@ -53,7 +54,7 @@ public class BasePage {
     }
 
     protected boolean isElementClickable(By locator) {
-        return isElementDisplayed(locator, 5);
+        return isElementDisplayed(locator, Constants.MAX_DYNAMIC_TIMEOUT);
     }
 
     protected boolean isElementClickable(By locator, int timeoutInSeconds) {

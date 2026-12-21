@@ -7,20 +7,21 @@ import io.appium.java_client.service.local.AppiumServiceBuilder;
 import java.io.File;
 
 public class AppiumServiceManager {
-    private static final ThreadLocal<AppiumDriverLocalService> service = new ThreadLocal<>();
+    private static final ThreadLocal<AppiumDriverLocalService> SERVICE = new ThreadLocal<>();
 
     private AppiumServiceManager() {}
 
     public static void startAppiumService(int port) {
-        if (service.get() == null) {
-            service.set(buildService(port));
+        if (SERVICE.get() == null) {
+            SERVICE.set(buildService(port));
         }
-        service.get().start();
+        SERVICE.get().start();
     }
 
     public static void stopAppiumService() {
-        if (service.get() != null) {
-            service.get().stop();
+        if (SERVICE.get() != null && SERVICE.get().isRunning()) {
+            SERVICE.get().stop();
+            SERVICE.remove();
         }
     }
 

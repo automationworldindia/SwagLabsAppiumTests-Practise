@@ -2,6 +2,7 @@ package com.swaglabs.tests.controller;
 
 import com.swaglabs.tests.utils.Constants;
 import com.swaglabs.tests.utils.JsonUtils;
+import com.swaglabs.tests.utils.PlatformType;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
@@ -40,10 +41,12 @@ public class DriverManager {
     }
 
     private static AppiumDriver createDriver(String profile, int port) throws MalformedURLException {
-        String platformType = JsonUtils.getDeviceProfileValue(profile, "platform.name").toString().toUpperCase();
-        if (platformType.equalsIgnoreCase("android")) {
+        PlatformType platformType = PlatformType.valueOf(
+                JsonUtils.getDeviceProfileValue(profile, "platform.name").toString().toUpperCase()
+        );
+        if (platformType == PlatformType.ANDROID) {
             return createAndroidDriver(profile, port);
-        } else if (platformType.equalsIgnoreCase("ios")) {
+        } else if (platformType == PlatformType.IOS) {
             return createIOSDriver(profile, port);
         } else {
             throw new RuntimeException("Platform type not supported");

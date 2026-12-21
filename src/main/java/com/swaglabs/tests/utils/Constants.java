@@ -2,7 +2,7 @@ package com.swaglabs.tests.utils;
 
 import static com.swaglabs.tests.utils.PropertyUtils.Config;
 
-public abstract class Constants {
+public interface Constants {
     public static final String ANDROID_PKG_NAME = Config.getProperty("apk.app.package");
     public static final String ANDROID_ACTIVIY = Config.getProperty("apk.app.activity");
     public static final String ANDROID_APP = Config.getProperty("apk.app.file");
@@ -15,4 +15,8 @@ public abstract class Constants {
     public static final String APPIUM_SERVER_ADDRESS = Config.getProperty("appium.server.address");
 
     public static final String TEST_DATA = Config.getProperty("test.data.file");
+
+    public static final int MAX_IMPLICIT_TIMEOUT = 5;
+    public static final int MAX_DYNAMIC_TIMEOUT = 2;
+    public static final int POLLING_TIME = 1;
 }

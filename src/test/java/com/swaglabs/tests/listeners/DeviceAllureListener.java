@@ -17,14 +17,21 @@ import java.util.Objects;
  * Runs on the scenario's own thread, so the ThreadLocal device profile is the right one.
  */
 public class DeviceAllureListener implements TestLifecycleListener {
+    /**
+     * Enriches the completed Allure test result with the device profile associated with the
+     * current TestNG execution. The profile is used to qualify the result name, derive a
+     * device-specific history ID, and append platform and device parameters so parallel device
+     * runs remain distinguishable in Allure reports.
+     *
+     * @param result Allure result being finalized before the test lifecycle stops
+     */
     @Override
     public void beforeTestStop(TestResult result) {
         XmlTest xmlTest = Reporter.getCurrentTestResult().getTestContext().getCurrentXmlTest();
         String profile = xmlTest.getParameter("profile");
 
-        //String profile = Constants.thread.getDeviceProfile();
-        String platform = displayName(read(profile, "platform.name").toUpperCase());
-        String device = read(profile, "device.name").replace('_', ' ');
+        String platform = fetchDeviceProfileValue(profile, "platform.name").toUpperCase();
+        String device = fetchDeviceProfileValue(profile, "device.name").replace('_', ' ');
         String label = platform + " - " + device;
 
         result.setName(result.getName() + " [" + label + "]");
@@ -40,12 +47,16 @@ public class DeviceAllureListener implements TestLifecycleListener {
         result.setParameters(parameters);
     }
 
-    private static String read(String profile, String key) {
+    /**
+     * Resolves a required value from the named device profile and converts it to text.
+     *
+     * @param profile device profile identifier configured for the current TestNG test
+     * @param key     property path to retrieve from the profile
+     * @return the profile property's string representation
+     * @throws NullPointerException if the profile property is missing or has a null value
+     */
+    private static String fetchDeviceProfileValue(String profile, String key) {
         return Objects.requireNonNull(JsonUtils.getDeviceProfileValue(profile, key),
                 "Missing '" + key + "' in device profile " + profile).toString();
-    }
-
-    private static String displayName(String type) {
-        return type.equalsIgnoreCase("ios") ? "iOS" : "Android";
     }
 }

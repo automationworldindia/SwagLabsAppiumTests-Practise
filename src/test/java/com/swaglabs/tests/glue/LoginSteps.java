@@ -1,6 +1,7 @@
 package com.swaglabs.tests.glue;
 
 import com.swaglabs.tests.controller.DriverManager;
+import com.swaglabs.tests.controller.ReportsManager;
 import com.swaglabs.tests.pages.android.LoginPage_Android;
 import com.swaglabs.tests.pages.interfaces.ILoginPage;
 import com.swaglabs.tests.pages.ios.LoginPage_iOS;
@@ -27,6 +28,7 @@ public class LoginSteps {
             }
             this.scenarioContext = scenarioContext;
             this.dataMap = (Map<String, String>) this.scenarioContext.get("DATA");
+            ReportsManager.attachScreenshot();
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

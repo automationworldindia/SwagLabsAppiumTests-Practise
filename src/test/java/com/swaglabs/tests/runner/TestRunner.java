@@ -15,7 +15,9 @@ import org.testng.annotations.Parameters;
                 "com.swaglabs.tests.base"
         },
         plugin = {
-                "pretty"
+                "pretty",
+                "io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm",
+                "html:reports/cucumber.html"
         },
         monochrome = true,
         tags = "@Login001"

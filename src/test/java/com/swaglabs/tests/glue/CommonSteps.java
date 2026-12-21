@@ -1,6 +1,7 @@
 package com.swaglabs.tests.glue;
 
 import com.swaglabs.tests.controller.DriverManager;
+import com.swaglabs.tests.controller.ReportsManager;
 import com.swaglabs.tests.pages.android.Commons_Android;
 import com.swaglabs.tests.pages.interfaces.ICommons;
 import com.swaglabs.tests.pages.ios.Commons_iOS;
@@ -46,5 +47,6 @@ public class CommonSteps {
     @Then("User validates the banner {string} is displayed")
     public void user_validates_the_banner_is_displayed(String bannerName) {
         commons.validateNavigationToPage(bannerName);
+        ReportsManager.attachScreenshot();
     }
 }

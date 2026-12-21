@@ -4,6 +4,7 @@ import com.swaglabs.tests.controller.AppiumServiceManager;
 import com.swaglabs.tests.utils.PropertyUtils;
 import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.CucumberOptions;
+import io.qameta.allure.Allure;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Optional;
@@ -23,6 +24,11 @@ import org.testng.annotations.Parameters;
         tags = "@Login001"
 )
 public class TestRunner extends AbstractTestNGCucumberTests {
+        static {
+                // One shared Allure lifecycle, created before the parallel threads start
+                Allure.getLifecycle();
+        }
+
         @Parameters({"profile", "port"})
         @BeforeTest(alwaysRun = true)
         public void suiteSetup(@Optional String profile, @Optional Integer port) {

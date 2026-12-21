@@ -1,8 +1,10 @@
 package com.swaglabs.tests.base;
 
 import com.swaglabs.tests.controller.DriverManager;
+import com.swaglabs.tests.controller.ReportsManager;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
+import io.cucumber.java.Scenario;
 import org.testng.Reporter;
 import org.testng.xml.XmlTest;
 
@@ -25,7 +27,9 @@ public class BaseTest {
     }
 
     @After
-    public void testTeardown() {
+    public void testTeardown(Scenario scenario) {
+        if (scenario.isFailed())
+            ReportsManager.attachScreenshot();
         DriverManager.killDriver();
     }
 }

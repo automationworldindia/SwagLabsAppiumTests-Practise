@@ -28,7 +28,7 @@ public class LoginPage_Android extends BasePage implements ILoginPage, AndroidGe
         Assert.assertTrue(isElementDisplayed(passwordField), "Password field is not displayed");
         enterText(passwordField, password);
         Assert.assertTrue(isElementDisplayed(loginBtn), "Login button is not displayed");
-        clickGestureByCoords(driver, loginBtn);
+        click(loginBtn);
     }
 
     @Override

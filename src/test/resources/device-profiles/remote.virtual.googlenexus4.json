@@ -1,0 +1,12 @@
+{
+  "platform": {
+    "name": "android",
+    "version": "current_major"
+  },
+  "device": {
+    "name": "Google Nexus 4 Emulator",
+    "type": "virtual"
+  },
+  "automation_name": "UiAutomator2",
+  "no_reset": false
+}

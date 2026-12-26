@@ -1,0 +1,12 @@
+{
+  "platform": {
+    "name": "ios",
+    "version": "27.0"
+  },
+  "device": {
+    "name": "iPhone 17 Simulator",
+    "type": "virtual"
+  },
+  "automation_name": "XCUITest",
+  "no_reset": false
+}

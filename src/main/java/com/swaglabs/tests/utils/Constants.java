@@ -19,4 +19,9 @@ public interface Constants {
     public static final int MAX_IMPLICIT_TIMEOUT = 5;
     public static final int MAX_DYNAMIC_TIMEOUT = 2;
     public static final int POLLING_TIME = 1;
+
+    public static final Boolean REMOTE_ENABLE = Boolean.parseBoolean(Config.getProperty("remote.enable"));
+    public static final String REMOTE_USERNAME = Config.getProperty("remote.username");
+    public static final String REMOTE_ACCESSKEY = Config.getProperty("remote.accessKey");
+    public static final String REMOTE_URL = Config.getProperty("remote.url");
 }

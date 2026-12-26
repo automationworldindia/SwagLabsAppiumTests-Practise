@@ -1,6 +1,7 @@
 package com.swaglabs.tests.runner;
 
 import com.swaglabs.tests.controller.AppiumServiceManager;
+import com.swaglabs.tests.utils.Constants;
 import com.swaglabs.tests.utils.PropertyUtils;
 import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.CucumberOptions;
@@ -39,11 +40,13 @@ public class TestRunner extends AbstractTestNGCucumberTests {
 
                 PropertyUtils.loadConfigProperties();
 
-                AppiumServiceManager.startAppiumService(port);
+                if (!Constants.REMOTE_ENABLE)
+                        AppiumServiceManager.startAppiumService(port);
         }
 
         @AfterTest(alwaysRun = true)
         public void suiteTeardown() {
-                AppiumServiceManager.stopAppiumService();
+                if (!Constants.REMOTE_ENABLE)
+                        AppiumServiceManager.stopAppiumService();
         }
 }

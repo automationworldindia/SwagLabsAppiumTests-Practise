@@ -8,9 +8,11 @@ import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
 import io.appium.java_client.ios.IOSDriver;
 import io.appium.java_client.ios.options.XCUITestOptions;
+import org.openqa.selenium.MutableCapabilities;
 
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.util.HashMap;
 
 public class DriverManager {
     private static final ThreadLocal<AppiumDriver> DRIVER = new ThreadLocal<>();
@@ -45,9 +47,9 @@ public class DriverManager {
                 JsonUtils.getDeviceProfileValue(profile, "platform.name").toString().toUpperCase()
         );
         if (platformType == PlatformType.ANDROID) {
-            return createAndroidDriver(profile, port);
+            return Constants.REMOTE_ENABLE ? createRemoteAndroidDriver(profile) : createAndroidDriver(profile, port);
         } else if (platformType == PlatformType.IOS) {
-            return createIOSDriver(profile, port);
+            return Constants.REMOTE_ENABLE ? createRemoteIOSDriver(profile) : createIOSDriver(profile, port);
         } else {
             throw new RuntimeException("Platform type not supported");
         }
@@ -68,6 +70,45 @@ public class DriverManager {
                 new URL("http://" + Constants.APPIUM_SERVER_ADDRESS +  ":" + port), options);
     }
 
+    private static AppiumDriver createRemoteAndroidDriver(String profile) throws MalformedURLException {
+        //Device Capabilities
+        MutableCapabilities capabilities = new MutableCapabilities();
+        capabilities.setCapability("platformName",
+                JsonUtils.getDeviceProfileValue(profile, "platform.name").toString());
+        capabilities.setCapability("appium:platformVersion",
+                JsonUtils.getDeviceProfileValue(profile, "platform.version").toString());
+        capabilities.setCapability("appium:deviceName",
+                JsonUtils.getDeviceProfileValue(profile, "device.name").toString());
+        capabilities.setCapability("appium:automationName",
+                JsonUtils.getDeviceProfileValue(profile, "automation_name").toString());
+        capabilities.setCapability("appium:app",
+                "storage:filename=" + Constants.ANDROID_APP);
+        //Every time you run the test, clear all saved data — like login info, settings, cache — and start the app brand new.
+        capabilities.setCapability("appium:noReset",
+                Boolean.parseBoolean(JsonUtils.getDeviceProfileValue(profile, "automation_name").toString()));
+        //Wait until an activity (screen) from the app appears.
+        capabilities.setCapability("appium:appWaitActivity",
+                "com.swaglabsmobileapp.*");
+        //Wait up to 10 seconds for the app to open before giving up.
+        capabilities.setCapability("appium:appWaitDuration", 10000);
+
+        // Sauce options
+        HashMap<String, Object> sauceOptions = new HashMap<String, Object>();
+        sauceOptions.put("username", Constants.REMOTE_USERNAME);
+        sauceOptions.put("accessKey", Constants.REMOTE_ACCESSKEY);
+        sauceOptions.put("build", "swaglabs_automated_tests");
+        sauceOptions.put("name",
+                JsonUtils.getDeviceProfileValue(profile, "platform.name").toString() + "-" +
+                        JsonUtils.getDeviceProfileValue(profile, "device.name").toString());
+        if (JsonUtils.getDeviceProfileValue(profile, "device.type").toString().equals("real"))
+            sauceOptions.put("appiumVersion", "latest");
+
+        capabilities.setCapability("sauce:options", sauceOptions);
+
+        AppiumDriver driver = new AndroidDriver(new URL(Constants.REMOTE_URL), capabilities);
+        return driver;
+    }
+
     private static AppiumDriver createIOSDriver(String profile, int port) throws MalformedURLException {
         String deviceName = JsonUtils.getDeviceProfileValue(
                 profile, "device.name").toString();
@@ -81,5 +122,39 @@ public class DriverManager {
 
         return new IOSDriver(
                 new URL("http://" + Constants.APPIUM_SERVER_ADDRESS +  ":" + port), options);
+    }
+
+    private static AppiumDriver createRemoteIOSDriver(String profile) throws MalformedURLException {
+        //Device Capabilities
+        MutableCapabilities capabilities = new MutableCapabilities();
+        capabilities.setCapability("platformName",
+                JsonUtils.getDeviceProfileValue(profile, "platform.name").toString());
+        capabilities.setCapability("appium:platformVersion",
+                JsonUtils.getDeviceProfileValue(profile, "platform.version").toString());
+        capabilities.setCapability("appium:deviceName",
+                JsonUtils.getDeviceProfileValue(profile, "device.name").toString());
+        capabilities.setCapability("appium:automationName",
+                JsonUtils.getDeviceProfileValue(profile, "automation_name").toString());
+        capabilities.setCapability("appium:app",
+                "storage:filename=" + Constants.IOS_APP);
+        //Every time you run the test, clear all saved data — like login info, settings, cache — and start the app brand new.
+        capabilities.setCapability("appium:noReset",
+                Boolean.parseBoolean(JsonUtils.getDeviceProfileValue(profile, "automation_name").toString()));
+
+        // Sauce options
+        HashMap<String, Object> sauceOptions = new HashMap<String, Object>();
+        sauceOptions.put("username", Constants.REMOTE_USERNAME);
+        sauceOptions.put("accessKey", Constants.REMOTE_ACCESSKEY);
+        sauceOptions.put("build", "swaglabs_automated_tests");
+        sauceOptions.put("name",
+                JsonUtils.getDeviceProfileValue(profile, "platform.name").toString() + "-" +
+                        JsonUtils.getDeviceProfileValue(profile, "device.name").toString());
+        if (JsonUtils.getDeviceProfileValue(profile, "device.type").toString().equals("real"))
+            sauceOptions.put("appiumVersion", "latest");
+
+        capabilities.setCapability("sauce:options", sauceOptions);
+
+        AppiumDriver driver = new IOSDriver(new URL(Constants.REMOTE_URL), capabilities);
+        return driver;
     }
 }

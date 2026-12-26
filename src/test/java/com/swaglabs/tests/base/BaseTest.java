@@ -35,6 +35,7 @@ public class BaseTest {
 
     @After
     public void testTeardown(Scenario scenario) {
+        ReportsManager.updateSaucelabsStatus(scenario);
         if (scenario.isFailed())
             ReportsManager.attachScreenshot();
         DriverManager.killDriver();

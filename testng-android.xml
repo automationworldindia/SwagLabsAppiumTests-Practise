@@ -1,6 +1,6 @@
 <suite name="DevelopmentSuite">
     <test name="Tests for Android Device">
-        <parameter name="profile" value="local.virtual.pixel8.json" />
+        <parameter name="profile" value="remote.real.samsunggalaxys23.json" />
         <parameter name="port" value="4723" />
         <classes>
             <class name="com.swaglabs.tests.runner.TestRunner"/>

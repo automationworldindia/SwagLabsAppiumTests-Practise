@@ -21,7 +21,12 @@ public interface Constants {
     public static final int POLLING_TIME = 1;
 
     public static final Boolean REMOTE_ENABLE = Boolean.parseBoolean(Config.getProperty("remote.enable"));
-    public static final String REMOTE_USERNAME = Config.getProperty("remote.username");
-    public static final String REMOTE_ACCESSKEY = Config.getProperty("remote.accessKey");
+    public static final String REMOTE_USERNAME = getSystemOrConfigProperties("remote.username");
+    public static final String REMOTE_ACCESSKEY = getSystemOrConfigProperties("remote.accessKey");
     public static final String REMOTE_URL = Config.getProperty("remote.url");
+
+    private static String getSystemOrConfigProperties(String key) {
+        String value = System.getProperty(key);
+        return (value == null) ? Config.getProperty(key).trim() : value.trim();
+    }
 }
